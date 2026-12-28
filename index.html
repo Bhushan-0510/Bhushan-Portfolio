@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tony-model="" data-theme="dark">
+<!-- TONY: put your rigged model at assets/tony.glb, then set data-tony-model="assets/tony.glb" above. -->
+<!-- HERO VIDEO (optional): set data-video="assets/hero.mp4" on .hero-media. -->
 
 <head>
   <meta charset="UTF-8">
@@ -7,359 +9,288 @@
   <title>Bhushan Galgunde — Full Stack Developer</title>
   <meta name="description"
     content="Full Stack Developer specializing in modern web applications. Building scalable solutions with React, Node.js, and MongoDB.">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#0f1312">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bhushan Galgunde — Full Stack Developer">
+  <meta property="og:description"
+    content="Full Stack Developer specializing in modern web applications. Building scalable solutions with React, Node.js, and MongoDB.">
+  <meta property="og:url" content="https://bhushan-portfolio-webdev.vercel.app/">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
+  <link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Saved theme is applied before first paint so there is no flash
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preload" href="assets/photo.png" as="image">
   <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+    {"imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }}
+  </script>
 </head>
 
-<body data-scroll="0">
-  <div class="custom-cursor"></div>
-  <!-- Navigation -->
-  <nav class="navbar" aria-label="Main navigation">
-    <div class="container-nav">
-      <a href="#home" class="nav-brand">BG<span class="text-primary">.</span></a>
-      <div class="nav-menu">
-        <a href="#about" class="nav-link">ABOUT</a>
-        <a href="#skills" class="nav-link">SKILLS</a>
-        <a href="#projects" class="nav-link">PROJECTS</a>
-        <a href="#contact" class="nav-link">CONTACT</a>
-        <a href="assets/Bhushan Gaglunde Resume.pdf" download class="nav-link">RESUME</a>
-      </div>
-      <div class="nav-time d-none d-lg-block" id="current-time">00:00:00</div>
-      <button class="nav-toggle" aria-label="Toggle menu">
-        <span class="hamburger"></span>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <header class="top">
+    <a href="#home" class="nav-brand">BG<span class="accent">.</span></a>
+    <nav class="nav-menu" aria-label="Main navigation">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a href="#about" class="nav-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>About</span></a>
+      <a href="#skills" class="nav-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span>Skills</span></a>
+      <a href="#projects" class="nav-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Projects</span></a>
+      <a href="#contact" class="nav-link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 3 3 7L21 3Zm-11 10.5L21 3"/></svg><span>Contact</span></a>
+      <a href="assets/Bhushan Gaglunde Resume.pdf" class="nav-link" download><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7l-4-4Zm0 0v4h4M12 11v6m-2.5-2.5L12 17l2.5-2.5"/></svg><span>Resume</span></a>
+    </nav>
+    <span class="nav-time" id="current-time">00:00:00</span>
+    <button class="theme" type="button" aria-label="Switch to light mode">
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
       </button>
-    </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-bg-text">BHUSHAN</div>
-    <div class="container-hero">
+  <svg class="ripple" aria-hidden="true"><path/><path/><path/></svg>
+  <canvas id="tony-stage" aria-hidden="true"></canvas>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-media" data-video="" aria-hidden="true"></div>
+      <canvas class="sea" aria-hidden="true"></canvas>
+      <div class="hero-bg-text" aria-hidden="true"><span>B</span><span>H</span><span>U</span><span>S</span><span>H</span><span>A</span><span>N</span></div>
+      <div class="decor" aria-hidden="true">
+        <svg class="arcs" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none">
+          <path pathLength="1" d="M180 110 C 330 40 440 -10 640 -30"/>
+          <path pathLength="1" d="M160 -20 C 230 120 330 200 470 260"/>
+          <path pathLength="1" class="bright" d="M760 700 C 1010 640 1330 520 1460 290"/>
+        </svg>
+        <span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="portrait">
+        <img src="assets/photo.png" alt="Bhushan Galgunde" fetchpriority="high">
+      </div>
       <div class="hero-content">
-        <div class="hero-line" data-gsap="fade-up">
-          <p class="hero-intro">HELLO.. I AM BHUSHAN GALGUNDE A</p>
-        </div>
-        <div class="hero-line" data-gsap="fade-up" data-gsap-delay="0.1">
-          <h1 class="hero-massive">FULL STACK</h1>
-        </div>
-        <div class="hero-line" data-gsap="fade-up" data-gsap-delay="0.2">
-          <h1 class="hero-massive outline">DEVELOPER</h1>
-        </div>
-        <div class="hero-line" data-gsap="fade-up" data-gsap-delay="0.3">
-          <h1 class="hero-massive">& DESIGNER</h1>
-        </div>
+        <svg class="star" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12C7.2 10.8 10.8 7.2 12 0Z"/></svg>
+        <p class="hero-intro"><span>Hello.. I am Bhushan Galgunde a</span></p>
+        <h1 class="hero-title">
+          <span class="line line-1">Full Stack</span>
+          <span class="line line-2">Developer</span>
+          <span class="line line-3">&amp; Designer</span>
+        </h1>
       </div>
-      <div
-        class="hero-footer d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end gap-4 gap-md-0">
-        <div class="hero-details">
-          <p class="hero-loc">BASED IN INDIA / WORKING WORLDWIDE</p>
-          <p class="hero-tag">CRAFTING BOLD DIGITAL EXPERIENCES</p>
+      <div class="hero-footer">
+        <div class="hero-where">
+          <p>Based in India / Working Worldwide</p>
+          <p class="hero-tag">Crafting bold digital experiences</p>
         </div>
-        <div class="hero-scroll">
-          <span class="scroll-text">SCROLL DOWN</span>
-          <div class="scroll-line"></div>
-        </div>
+        <a class="hero-scroll" href="#about"><span class="scroll-label">Scroll down</span><span class="scroll-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About Section -->
-  <section id="about" class="section-about">
-    <div class="container-about">
-      <div class="row gy-5 gy-lg-0 about-grid-brutalist">
-        <div class="col-12 col-lg-5 about-col">
-          <h2 class="section-title-brutalist" data-gsap="fade-right">ABOUT<br>ME<span class="text-primary">.</span></h2>
+    <section id="about" class="section about">
+      <div class="wrap about-grid">
+        <h2 class="title" data-reveal="title"><span class="mask"><span>About</span></span> <span class="mask"><span>Me<i class="dot">.</i></span></span></h2>
+        <div class="about-copy">
+          <p class="statement" data-reveal="words">I am a Full Stack Developer with a passion for building clean, scalable, and impactful web applications. My approach blends technical precision with creative problem-solving.</p>
+          <p class="about-note" data-reveal="rise">Based in Akola, I specialize in the MERN stack, turning complex problems into elegant digital solutions.</p>
+          <div class="actions" data-reveal="rise">
+            <a href="#contact" class="btn">Let's Collaborate</a>
+            <a href="assets/Bhushan Gaglunde Resume.pdf" download class="btn btn-ghost">Resume</a>
+          </div>
         </div>
-        <div class="col-12 col-lg-7 about-col">
-          <p class="about-p" data-gsap="fade-up">
-            I AM A FULL STACK DEVELOPER WITH A PASSION FOR BUILDING CLEAN, SCALABLE, AND IMPACTFUL WEB APPLICATIONS.
-            MY APPROACH BLENDS TECHNICAL PRECISION WITH CREATIVE PROBLEM-SOLVING.
-          </p>
-          <p class="about-p secondary" data-gsap="fade-up" data-gsap-delay="0.1">
-            BASED IN AKOLA, I SPECIALIZE IN THE MERN STACK, TURNING COMPLEX PROBLEMS INTO ELEGANT DIGITAL SOLUTIONS.
-          </p>
-          <div class="about-cta d-flex flex-wrap gap-4" data-gsap="fade-up" data-gsap-delay="0.2">
-            <a href="#contact" class="btn-brutalist">LET'S COLLABORATE</a>
-            <a href="assets/Bhushan Gaglunde Resume.pdf" download class="btn-brutalist secondary">
-              <i class="fas fa-download me-2"></i>RESUME
+      </div>
+    </section>
+
+    <section id="skills" class="skills">
+      <div class="skills-head">
+        <h2 class="surface">Tech Stack</h2>
+        <dl>
+          <div><dt>Outer ring</dt><dd>Front end</dd></div>
+          <div><dt>Middle ring</dt><dd>Back end</dd></div>
+          <div><dt>Centre ring</dt><dd>Database</dd></div>
+        </dl>
+      </div>
+      <div class="orbit">
+        <ul class="ring" style="--r:44" aria-label="Front end"><li style="--a:0deg">React</li><li style="--a:60deg">JavaScript</li><li style="--a:120deg">TypeScript</li><li style="--a:180deg">GSAP</li><li style="--a:240deg">CSS3</li><li style="--a:300deg">HTML5</li></ul>
+        <ul class="ring" style="--r:28" aria-label="Back end"><li style="--a:90deg">Node.js</li><li style="--a:270deg">Express</li></ul>
+        <ul class="ring" style="--r:11" aria-label="Database"><li style="--a:270deg">MongoDB</li></ul>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="wrap"><h2 class="title title-sm" data-reveal="title"><span class="mask"><span>Services</span></span></h2></div>
+        <ul class="service-list">
+          <li><span>Design</span></li>
+          <li><span>Development</span></li>
+          <li><span>Deployment</span></li>
+          <li><span>Architecture</span></li>
+          <li><span>Performance</span></li>
+          <li><span>Scalability</span></li>
+          <li><span>UI/UX</span></li>
+        </ul>
+      </section>
+
+    <section id="projects" class="projects">
+      <h2 class="surface">Selected Works</h2>
+      <div class="track">
+        <article class="card">
+          <a class="card-shot" href="https://arms-alpha.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/ARMS.png" alt="" loading="lazy"><span class="shot-fallback">ARMS System</span>
+          </a>
+          <div class="card-body">
+            <div>
+              <p class="meta"><b>01</b> MERN Stack / Full System</p>
+              <h3>ARMS System</h3>
+            </div>
+            <a class="go" href="https://arms-alpha.vercel.app/" target="_blank" rel="noopener" aria-label="Visit ARMS System (opens in a new tab)" title="Visit ARMS System">
+              <span class="go-water" aria-hidden="true"></span>
+              <span class="go-arrows" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></span>
             </a>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section (Marquee) -->
-  <section id="skills" class="section-marquee">
-    <div class="marquee-wrapper">
-      <div class="marquee-group">
-        <span class="marquee-label">TECH STACK</span>
-        <div class="marquee">
-          <div class="marquee-inner">
-            <span>REACT • NODE.JS • MONGODB • EXPRESS • JAVASCRIPT • TYPESCRIPT • GSAP • CSS3 • HTML5 • </span>
-            <span>REACT • NODE.JS • MONGODB • EXPRESS • JAVASCRIPT • TYPESCRIPT • GSAP • CSS3 • HTML5 • </span>
-          </div>
-        </div>
-      </div>
-      <div class="marquee-group">
-        <span class="marquee-label">SERVICES</span>
-        <div class="marquee marquee-reverse">
-          <div class="marquee-inner">
-            <span>DESIGN • DEVELOPMENT • DEPLOYMENT • ARCHITECTURE • PERFORMANCE • SCALABILITY • UI/UX • </span>
-            <span>DESIGN • DEVELOPMENT • DEPLOYMENT • ARCHITECTURE • PERFORMANCE • SCALABILITY • UI/UX • </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="section-projects">
-    <div class="container-projects">
-      <div class="projects-header">
-        <h2 class="section-title-brutalist" data-gsap="fade-right">SELECTED<br>WORKS<span class="text-primary">.</span>
-        </h2>
-      </div>
-      <div class="row gx-lg-5 gy-5 projects-grid-brutalist">
-        <!-- Project 1 -->
-        <article class="col-12 col-lg-6 project-card-brutalist" data-gsap="fade-up">
-          <div class="project-img-wrapper">
-            <div class="project-screenshot">
-              <img src="assets/ARMS.png" alt="" srcset="" style="height: auto;" width="100%">
-            </div>
-            <div class="project-overlay-brutalist">
-              <span class="project-number">01</span>
-            </div>
-          </div>
-          <div class="project-info-brutalist">
-            <div class="project-meta-brutalist">
-              <span class="project-category">MERN STACK / FULL SYSTEM</span>
-            </div>
-            <h3 class="project-title-brutalist">ARMS SYSTEM</h3>
-            <p class="project-desc-brutalist">
-              A COMPREHENSIVE PLATFORM FOR COLLEGES TO MANAGE ACADEMIC RESOURCES, NOTICES, AND MULTI-ROLE USER ACCESS.
-              FEATURES ROLE-BASED CONTROL AND AUTOMATED WORKFLOWS.
-            </p>
-            <div class="project-tech-brutalist">
-              <span>REACT</span><span>NODE.JS</span><span>MONGODB</span>
-            </div>
-            <a href="https://arms-alpha.vercel.app/" target="_blank" class="project-link-circle">
-              <i class="fas fa-arrow-up-right-from-square"></i>
-            </a>
-          </div>
+          <p class="desc">A comprehensive platform for colleges to manage academic resources, notices, and multi-role user access. Features role-based control and automated workflows.</p>
+          <ul class="tech"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
         </article>
-
-        <!-- Project 2 -->
-        <article class="col-12 col-lg-6 project-card-brutalist" data-gsap="fade-up" data-gsap-delay="0.1">
-          <div class="project-img-wrapper">
-            <div class="project-screenshot">
-              <img src="assets/handcraft.png" alt="" srcset="" style="height: auto;" width="100%">
+        <article class="card">
+          <a class="card-shot" href="https://toolsroom.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/ToolsRoom.png" alt="" loading="lazy"><span class="shot-fallback">ToolsRoom</span>
+          </a>
+          <div class="card-body">
+            <div>
+              <p class="meta"><b>02</b> Digital Tools / Web Platform</p>
+              <h3>ToolsRoom</h3>
             </div>
-            <div class="project-overlay-brutalist">
-              <span class="project-number">02</span>
-            </div>
-          </div>
-          <div class="project-info-brutalist">
-            <div class="project-meta-brutalist">
-              <span class="project-category">E-COMMERCE / REAL-WORLD CLIENT</span>
-            </div>
-            <h3 class="project-title-brutalist">HANDCRAFT CROCHET</h3>
-            <p class="project-desc-brutalist">
-              A SPECIALIZED E-COMMERCE PLATFORM FOR HANDCRAFTED CROCHET PRODUCTS.
-              CLIENTS CAN SHOWCASE THEIR DESIGNS AND DIRECTLY RECEIVE ORDERS THROUGH AN OPTIMIZED INTERFACE.
-            </p>
-            <div class="project-tech-brutalist">
-              <span>REACT</span><span>BOOTSRAP</span><span>ORDER SYSTEM</span>
-            </div>
-            <a href="https://handcraft-vasu-crochet.vercel.app/" target="_blank" class="project-link-circle">
-              <i class="fas fa-arrow-up-right-from-square"></i>
+            <a class="go" href="https://toolsroom.vercel.app/" target="_blank" rel="noopener" aria-label="Visit ToolsRoom (opens in a new tab)" title="Visit ToolsRoom">
+              <span class="go-water" aria-hidden="true"></span>
+              <span class="go-arrows" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></span>
             </a>
           </div>
+          <p class="desc">A modern digital tools discovery platform to explore and access online utilities across AI, development, design, and productivity. Features organized collections, search, and interactive tools.</p>
+          <ul class="tech"><li>React</li><li>Vite</li><li>React Router</li><li>Vercel</li></ul>
         </article>
-
-        <!-- Project 3 -->
-        <article class="col-12 col-lg-6 project-card-brutalist" data-gsap="fade-up" data-gsap-delay="0.1">
-          <div class="project-img-wrapper">
-            <div class="project-screenshot">
-              <img src="assets/YuvaAkola.png" alt="" srcset="" style="height: auto;" width="100%">
+        <article class="card">
+          <a class="card-shot" href="https://handcraft-vasu-crochet.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/handcraft.png" alt="" loading="lazy"><span class="shot-fallback">Handcraft Crochet</span>
+          </a>
+          <div class="card-body">
+            <div>
+              <p class="meta"><b>03</b> E-commerce / Real-world Client</p>
+              <h3>Handcraft Crochet</h3>
             </div>
-            <div class="project-overlay-brutalist">
-              <span class="project-number">03</span>
-            </div>
-          </div>
-          <div class="project-info-brutalist">
-            <div class="project-meta-brutalist">
-              <span class="project-category">FRONTEND / UI / CLIENT / REAL-WORLD CLIENT</span>
-            </div>
-            <h3 class="project-title-brutalist">YUVA AKOLA</h3>
-            <p class="project-desc-brutalist">
-              A FULLY ACCESSIBLE PUBLIC-FACING WEBSITE FOR A HEARING-IMPAIRED SCHOOL.
-              HANDLED UI DESIGN, DOMAIN SETUP, AND PERFORMANCE OPTIMIZATION.
-            </p>
-            <div class="project-tech-brutalist">
-              <span>HTML5</span><span>CSS3</span><span>JAVASCRIPT</span>
-            </div>
-            <a href="https://yuvaakola.com" target="_blank" class="project-link-circle">
-              <i class="fas fa-arrow-up-right-from-square"></i>
+            <a class="go" href="https://handcraft-vasu-crochet.vercel.app/" target="_blank" rel="noopener" aria-label="Visit Handcraft Crochet (opens in a new tab)" title="Visit Handcraft Crochet">
+              <span class="go-water" aria-hidden="true"></span>
+              <span class="go-arrows" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></span>
             </a>
           </div>
+          <p class="desc">A specialized e-commerce platform for handcrafted crochet products. Clients can showcase their designs and directly receive orders through an optimized interface.</p>
+          <ul class="tech"><li>React</li><li>Bootsrap</li><li>Order System</li></ul>
         </article>
-
-        <!-- Project 4 -->
-        <article class="col-12 col-lg-6 project-card-brutalist" data-gsap="fade-up">
-          <div class="project-img-wrapper">
-            <div class="project-screenshot">
-              <img src="assets/RoyalGym.png" alt="" srcset="" style="height: auto;" width="100%">
+        <article class="card">
+          <a class="card-shot" href="https://yuvaakola.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/YuvaAkola.png" alt="" loading="lazy"><span class="shot-fallback">Yuva Akola</span>
+          </a>
+          <div class="card-body">
+            <div>
+              <p class="meta"><b>04</b> Frontend / UI / Client / Real-world Client</p>
+              <h3>Yuva Akola</h3>
             </div>
-            <div class="project-overlay-brutalist">
-              <span class="project-number">04</span>
-            </div>
-          </div>
-          <div class="project-info-brutalist">
-            <div class="project-meta-brutalist">
-              <span class="project-category">MARKETING / PERFORMANCE</span>
-            </div>
-            <h3 class="project-title-brutalist">GYM BRAND</h3>
-            <p class="project-desc-brutalist">
-              HIGH-PERFORMANCE MARKETING SITE DESIGNED TO CONVERT VISITORS INTO MEMBERS.
-              FEATURES OPTIMIZED UX ELEMENTS AND CLEAN MODERN AESTHETICS.
-            </p>
-            <div class="project-tech-brutalist">
-              <span>DESIGN</span><span>FRONTEND</span><span>SEO</span>
-            </div>
-            <a href="https://gym-portfolio05.vercel.app" target="_blank" class="project-link-circle">
-              <i class="fas fa-arrow-up-right-from-square"></i>
+            <a class="go" href="https://yuvaakola.com" target="_blank" rel="noopener" aria-label="Visit Yuva Akola (opens in a new tab)" title="Visit Yuva Akola">
+              <span class="go-water" aria-hidden="true"></span>
+              <span class="go-arrows" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></span>
             </a>
           </div>
+          <p class="desc">A fully accessible public-facing website for a hearing-impaired school. Handled UI design, domain setup, and performance optimization.</p>
+          <ul class="tech"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
         </article>
-
-        <!-- Project 5 -->
-        <article class="col-12 col-lg-6 project-card-brutalist" data-gsap="fade-up" data-gsap-delay="0.1">
-          <div class="project-img-wrapper">
-            <div class="project-screenshot">
-              <img src="assets/Shutersoule.png" alt="" srcset="" style="height: auto;" width="100%">
+        <article class="card">
+          <a class="card-shot" href="https://gym-portfolio05.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/RoyalGym.png" alt="" loading="lazy"><span class="shot-fallback">Gym Brand</span>
+          </a>
+          <div class="card-body">
+            <div>
+              <p class="meta"><b>05</b> Marketing / Performance</p>
+              <h3>Gym Brand</h3>
             </div>
-            <div class="project-overlay-brutalist">
-              <span class="project-number">05</span>
-            </div>
-          </div>
-          <div class="project-info-brutalist">
-            <div class="project-meta-brutalist">
-              <span class="project-category">PORTFOLIO / CREATIVE</span>
-            </div>
-            <h3 class="project-title-brutalist">SHUTTER SOUL</h3>
-            <p class="project-desc-brutalist">
-              A VISUALLY-FOCUSED PHOTOGRAPHY PORTFOLIO WITH OPTIMIZED IMAGE LOADING
-              AND SMOOTH GALLERY NAVIGATION FOR A SEAMLESS USER EXPERIENCE.
-            </p>
-            <div class="project-tech-brutalist">
-              <span>NETLIFY</span><span>GALLERY</span><span>UI/UX</span>
-            </div>
-            <a href="https://shuttersoul5.netlify.app" target="_blank" class="project-link-circle">
-              <i class="fas fa-arrow-up-right-from-square"></i>
+            <a class="go" href="https://gym-portfolio05.vercel.app" target="_blank" rel="noopener" aria-label="Visit Gym Brand (opens in a new tab)" title="Visit Gym Brand">
+              <span class="go-water" aria-hidden="true"></span>
+              <span class="go-arrows" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></span>
             </a>
           </div>
+          <p class="desc">High-performance marketing site designed to convert visitors into members. Features optimized UX elements and clean modern aesthetics.</p>
+          <ul class="tech"><li>Design</li><li>Frontend</li><li>SEO</li></ul>
         </article>
-
-        <!-- Project 6 -->
-        <article class="col-12 col-lg-6 project-card-brutalist" data-gsap="fade-up">
-          <div class="project-img-wrapper">
-            <div class="project-screenshot">
-              <img src="assets/ToolsRoom.png" alt="ToolsRoom digital tools discovery platform" style="height: auto;" width="100%">
+        <article class="card">
+          <a class="card-shot" href="https://shuttersoul5.netlify.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/Shutersoule.png" alt="" loading="lazy"><span class="shot-fallback">Shutter Soul</span>
+          </a>
+          <div class="card-body">
+            <div>
+              <p class="meta"><b>06</b> Portfolio / Creative</p>
+              <h3>Shutter Soul</h3>
             </div>
-            <div class="project-overlay-brutalist">
-              <span class="project-number">06</span>
-            </div>
-          </div>
-          <div class="project-info-brutalist">
-            <div class="project-meta-brutalist">
-              <span class="project-category">DIGITAL TOOLS / WEB PLATFORM</span>
-            </div>
-            <h3 class="project-title-brutalist">TOOLSROOM</h3>
-            <p class="project-desc-brutalist">
-              A MODERN DIGITAL TOOLS DISCOVERY PLATFORM TO EXPLORE AND ACCESS ONLINE UTILITIES ACROSS AI, DEVELOPMENT, DESIGN, AND PRODUCTIVITY.
-              FEATURES ORGANIZED COLLECTIONS, SEARCH, AND INTERACTIVE TOOLS.
-            </p>
-            <div class="project-tech-brutalist">
-              <span>REACT</span><span>VITE</span><span>REACT ROUTER</span><span>VERCEL</span>
-            </div>
-            <a href="https://toolsroom.vercel.app/" target="_blank" class="project-link-circle">
-              <i class="fas fa-arrow-up-right-from-square"></i>
+            <a class="go" href="https://shuttersoul5.netlify.app" target="_blank" rel="noopener" aria-label="Visit Shutter Soul (opens in a new tab)" title="Visit Shutter Soul">
+              <span class="go-water" aria-hidden="true"></span>
+              <span class="go-arrows" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></svg></span>
             </a>
           </div>
+          <p class="desc">A visually-focused photography portfolio with optimized image loading and smooth gallery navigation for a seamless user experience.</p>
+          <ul class="tech"><li>Netlify</li><li>Gallery</li><li>UI/UX</li></ul>
         </article>
+        
       </div>
-    </div>
-  </section>
+      <div class="rail" aria-hidden="true"><i></i></div>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="section-contact">
-    <div class="container-contact">
-      <div class="contact-header">
-        <h2 class="section-title-brutalist" data-gsap="fade-up">LET'S<br>BUILD<span class="text-primary">.</span></h2>
-      </div>
-      <div class="contact-content-brutalist">
-        <div class="contact-links-large">
-          <a href="mailto:bhushangalgunde05@gmail.com" class="contact-link-huge" data-gsap="fade-up">EMAIL ME</a>
-          <a href="https://wa.me/918956422281?text=Hi%20Bhushan%20%F0%9F%91%8B%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you%20regarding%20an%20opportunity/project." target="_blank" class="contact-link-huge" data-gsap="fade-up"
-data-gsap-delay="0.1">WHATSAPP</a>
-          <a href="tel:+918956422281" class="contact-link-huge" data-gsap="fade-up" data-gsap-delay="0.2">CALL ME</a>
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2 class="title title-xl surface">Let's Build.</h2>
+        <div class="strings">
+          <a class="string" href="mailto:bhushangalgunde05@gmail.com">
+            <svg class="cord" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+            <span class="bead"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+            <span class="string-label">Email Me</span>
+            <span class="string-info">bhushangalgunde05@gmail.com</span>
+          </a>
+          <a class="string" href="https://wa.me/918956422281?text=Hi%20Bhushan%20%F0%9F%91%8B%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you%20regarding%20an%20opportunity/project." target="_blank" rel="noopener">
+            <svg class="cord" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+            <span class="bead"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.5Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5"/></svg></span>
+            <span class="string-label">WhatsApp</span>
+            <span class="string-info">+91 89564 22281</span>
+          </a>
+          <a class="string" href="tel:+918956422281">
+            <svg class="cord" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+            <span class="bead"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+            <span class="string-label">Call Me</span>
+            <span class="string-info">+91 89564 22281</span>
+          </a>
         </div>
-        <div class="row contact-footer-brutalist">
-          <div class="col-12 col-lg-6 contact-details-brutalist" data-gsap="fade-up">
-            <h4>LOCATION</h4>
-            <p>AKOLA, MAHARASHTRA<br>INDIA — 444001</p>
-
-            <h4>SERVICES</h4>
-            <p>FULL STACK DEV / UI DESIGN<br>WEB ARCHITECTURE / E-COMMERCE</p>
-          </div>
-          <div class="col-12 col-lg-6 d-flex flex-column align-items-start align-items-lg-end contact-social-brutalist"
-            data-gsap="fade-up" data-gsap-delay="0.1">
-            <h4>SOCIAL</h4>
-            <a href="https://github.com/Bhushan-0510" target="_blank">GITHUB</a>
-            <a href="https://linkedin.com/in/bhushan-galgunde-0a2ab7261" target="_blank">LINKEDIN</a>
-            <a href="https://linkedin.com/in/bhushan-galgunde-0a2ab7261" target="_blank">TWITTER / X</a>
-          </div>
-        </div>
+        <div class="facts">
+        <div><h3>Location</h3><p>Akola, Maharashtra<br>India — 444001</p></div>
+        <div><h3>Services</h3><p>Full Stack Dev / UI Design<br>Web Architecture / E-commerce</p></div>
+        <div><h3>Social</h3><p class="social">
+          <a href="https://github.com/Bhushan-0510" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/bhushan-galgunde-0a2ab7261" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://linkedin.com/in/bhushan-galgunde-0a2ab7261" target="_blank" rel="noopener">Twitter / X</a></p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer-brutalist">
-    <div class="container-footer">
-      <div
-        class="footer-inner d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start gap-3 gap-md-0">
-        <p>&copy; <span id="current-year"></span> BHUSHAN GALGUNDE</p>
-        <p>LOCATED IN AKOLA, MH, INDIA</p>
-        <p>DESIGNED & DEVELOPED WITH PASSION</p>
       </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>&copy; <span id="current-year"></span> Bhushan Galgunde</p>
+      <p>Located in Akola, MH, India</p>
+      <p>Designed &amp; Developed with passion</p>
     </div>
   </footer>
 
-  <!-- GSAP & Smooth Scroll -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-
   <script src="script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
+  <script type="module" src="tony.js"></script>
 </body>
 
 </html>
