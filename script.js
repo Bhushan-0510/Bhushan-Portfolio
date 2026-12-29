@@ -134,6 +134,16 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  // Enter screen: nothing behind it can scroll or take focus until Enter is pressed
+  if (document.documentElement.classList.contains('gated')) {
+    const behind = $$('.skip-link, header.top, main, footer');
+    behind.forEach(el => { el.inert = true; });
+    if (lenis) lenis.stop();
+    addEventListener('gate:enter', () => {
+      behind.forEach(el => { el.inert = false; });
+      if (lenis) lenis.start();
+    }, { once: true });
+  }
   // A pinned section reports a moving position, so measure its spacer instead
   const box = el => (el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el).getBoundingClientRect();
   const goTo = el => {
@@ -211,15 +221,22 @@ document.addEventListener('DOMContentLoaded', () => {
     line.innerHTML = text.split(' ').map(w => `<span class="word">${w}</span>`).join(' ');
     return $$('.word', line);
   });
-  gsap.from('.hero-bg-text span', { yPercent: 90, opacity: 0, rotate: 12, duration: 1.6, stagger: .09, ease: 'elastic.out(1, .65)' });
-  gsap.from(titleWords, { yPercent: 90, opacity: 0, rotate: 10, duration: 1.5, stagger: .12, delay: .25, ease: 'elastic.out(1, .65)' });
+  const intro = [];
+  intro.push(gsap.from('.hero-bg-text span', { yPercent: 90, opacity: 0, rotate: 12, duration: 1.6, stagger: .09, ease: 'elastic.out(1, .65)' }));
+  intro.push(gsap.from(titleWords, { yPercent: 90, opacity: 0, rotate: 10, duration: 1.5, stagger: .12, delay: .25, ease: 'elastic.out(1, .65)' }));
   // The portrait arrives with the words
-  gsap.from('.portrait img', { yPercent: 28, scale: 1.12, opacity: 0, duration: 1.8, delay: .2, ease: 'power4.out' });
-  gsap.from('.arcs path', { strokeDashoffset: 1, duration: 2.2, stagger: .2, delay: .4, ease: 'power2.inOut' });
-  gsap.from('.dots i', { scale: 0, duration: .6, stagger: .04, delay: 1, ease: 'back.out(3)' });
-  gsap.from('.star path', { transformOrigin: '50% 50%', scale: 0, rotate: -220, duration: 1.4, delay: .9, ease: 'back.out(2)' });
-  gsap.fromTo('.hero-intro > span, .hero-footer > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .15, delay: .8 });
+  intro.push(gsap.from('.portrait img', { yPercent: 28, scale: 1.12, opacity: 0, duration: 1.8, delay: .2, ease: 'power4.out' }));
+  intro.push(gsap.from('.arcs path', { strokeDashoffset: 1, duration: 2.2, stagger: .2, delay: .4, ease: 'power2.inOut' }));
+  intro.push(gsap.from('.dots i', { scale: 0, duration: .6, stagger: .04, delay: 1, ease: 'back.out(3)' }));
+  intro.push(gsap.from('.star path', { transformOrigin: '50% 50%', scale: 0, rotate: -220, duration: 1.4, delay: .9, ease: 'back.out(2)' }));
+  intro.push(gsap.fromTo('.hero-intro > span, .hero-footer > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .15, delay: .8 }));
   const bob = gsap.to('.hero-bg-text span', { y: '-.06em', duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: .16, delay: 2.2 });
+  intro.push(bob);
+  // Behind the Enter screen the intro waits, then plays from the start
+  if (document.documentElement.classList.contains('gated')) {
+    intro.forEach(t => t.pause());
+    addEventListener('gate:enter', () => intro.forEach(t => t.restart(true)), { once: true });
+  }
   ScrollTrigger.create({ trigger: '.hero', onToggle: s => s.isActive ? bob.resume() : bob.pause() });
 
   $$('.surface').forEach(el => gsap.from(words(el), {
